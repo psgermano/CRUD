@@ -1,0 +1,124 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+form {
+    background-color: #ffffff;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+input[type="submit"],
+#btn-deletar {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+
+input[type="submit"] {
+    background-color: #3498db;
+    color: white;
+}
+
+input[type="submit"]:hover {
+    background-color: #2980b9;
+}
+
+
+#btn-deletar {
+    background-color: #e74c3c;
+    color: white;
+}
+
+#btn-deletar:hover {
+    background-color: #c0392b;
+}
+
+
+.botoes {
+    display: flex;
+    justify-content: space-between; 
+    gap: 10px; 
+    margin-top: 10px; 
+}
+
+.botoes button,
+.botoes input[type="submit"] {
+    width: 48%; 
+}
+
+#lista-clientes {
+    list-style-type: none; 
+    padding: 0; 
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    gap: 10px; 
+}
+
+#lista-clientes li {
+    background-color: #ffffff;
+    border-radius: 5px;
+    padding: 15px;
+    width: 70%; 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+#lista-clientes li:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#lista-clientes li button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+#lista-clientes li button:hover {
+    background-color: #2980b9;
+}

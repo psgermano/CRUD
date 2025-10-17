@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultar Clientes</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h1>Consultar Clientes</h1>
+    <form action="/consultarCliente" method="post">
+        <label for="nome">Nome do Cliente:</label><br>
+        <input type="text" id="nome" name="nome" required><br><br>
+        <input type="submit" value="Consultar">
+    </form>
+
+    <div id="resultado">
+
+        <h1>Resultados:</h1>
+        <ul id="lista-clientes"></ul>
+    </div>
+
+    <div id="editar-cliente">
+        <h1>Editar Cliente</h1>
+        <form id="form-editar" action="/editarCliente" method="post">
+            <input type="hidden" id="edit-id" name="id">
+            <label for="edit-nome">Nome:</label><br>
+            <input type="text" id="edit-nome" name="nome" required><br><br>
+            <label for="edit-email">Email:</label><br>
+            <input type="email" id="edit-email" name="email" required><br><br>
+            <label for="edit-telefone">Telefone:</label><br>
+            <input type="text" id="edit-telefone" name="telefone" required><br><br>
+            <label for="edit-endereco">Endereço:</label><br>
+            <input type="text" id="edit-endereco" name="endereco" required><br><br>
+            <div class="botoes">
+                <input type="submit" value="Salvar Alterações">
+            </div>
+        </form>
+
+         <form action="/deletarCliente" method="post" id="form-deletar">
+            <input type="hidden" id="delete-id" name="id">
+            <div class="botoes">
+                <button type="submit" id="btn-deletar">Deletar</button>
+            </div>
+        </form>
+    </div>
+</body>
+<script>
+/*Criamos um .parse para recuperar as informações que ficarão
+em local storage em fomato de texto plano. O JSON.parse converte
+os dados em um objeto*/
+    const consultaRealizada = localStorage.getItem('consultaRealizada')==='true';
+    const clientes = JSON.parse(localStorage.getItem('clientes')||'[]');//O vetor vazio é para evitar erro caso não possua dados
+
+    localStorage.removeItem('consultaRealizada');//limpa o local storage
+    localStorage.removeItem('clientes');//limpa o local storage
+
+if(consultaRealizada){
+    if(clientes.length > 0){
+        const lista = document.getElementById('lista-clientes');
+        clientes.forEach(cliente => {
+            const li = document.createElement('li');
+            li.textContent =
+            'Id: '+ cliente.id +
+            ', Nome: '+ cliente.nome +
+            ', Email: '+ cliente.email +
+            ', Telefone: '+ cliente.telefone +
+            ', Endereço: '+ cliente.endereco;
+            const botaoEditar = document.createElement('button');
+            botaoEditar.textContent = 'Editar';
+            botaoEditar.addEventListener('click', ()=>{
+                document.getElementById('edit-id').value = cliente.id;
+                document.getElementById('edit-nome').value = cliente.nome;
+                document.getElementById('edit-email').value = cliente.email;
+                document.getElementById('edit-telefone').value = cliente.telefone;
+                document.getElementById('edit-endereco').value = cliente.endereco;  
+            });
+            li.appendChild(botaoEditar)
+            lista.appendChild(li);
+        });
+    }else{
+        alert('Cliente não encontrado.');
+    }
+}
+const urlParams = new URLSearchParams(window.location.search);
+const mensagem = urlParams.get('mensagem');
+if (mensagem === 'editado') {
+    alert('Cliente editado com sucesso!');
+}
+
+document.getElementById('btn-deletar').addEventListener('click', (event)=>{
+    const id = document.getElementById('edit-id').value;
+    
+    if(!id){
+        alert('Selecione um cliente para deletar');
+        event.preventDefault();
+        return;
+    }
+    if(!confirm('Tem certeza que deseja deletar este cliente?')){
+        event.preventDefault();
+    }else{
+        document.getElementById('delete-id').value = id;
+    }
+    const urlParams = new URLSearchParams(window.location.search);
+    const mensagem = urlParams.get('mensagem');
+    if (mensagem === 'deletado') {
+        alert('Cliente deletado com sucesso!');
+}
+});
+
+</script>
+</html>
